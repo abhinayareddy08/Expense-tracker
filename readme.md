@@ -1,11 +1,12 @@
-I'll create a comprehensive artifact with the development guide and clear instructions for branch management.
+# Expense Tracker App - Developer Assignment
 
-```markdown
-# Expense Tracker App - Progressive Development Challenge
+## 🎯 Assignment Overview
 
-## 🎯 Project Overview
+**Assignment Type:** Progressive Development Challenge
+**Time Allocation:** Self-paced (recommended: 2-3 days)
+**Evaluation:** Technical assessment for frontend developer position
 
-Build a progressive expense tracking application using modern React ecosystem tools. This project will test your proficiency with React hooks, React Router, Tailwind CSS v4, shadcn/ui components, and localStorage for data persistence.
+This assignment evaluates your proficiency in building a progressive expense tracking application using modern React ecosystem tools. You will be assessed on your ability to work with React hooks, React Router, Tailwind CSS v4, shadcn/ui components, and localStorage for data persistence.
 
 ## 🛠️ Required Technologies
 
@@ -20,7 +21,7 @@ Build a progressive expense tracking application using modern React ecosystem to
 
 ### **CRITICAL: Version Control Requirements**
 
-You must maintain separate branches for each version checkpoint. This allows reviewers to see your progression and ensures you can demonstrate each feature set independently.
+Candidates must maintain separate branches for each version checkpoint. This allows evaluators to review your progression and ensures you can demonstrate each feature set independently.
 
 #### Branch Naming Convention:
 ```
@@ -87,13 +88,13 @@ git push origin main
 
 ---
 
-## 🎨 Features to Implement
+## 🎨 Required Features
 
 ### Version 1: Basic Expense Tracker (Steps 1-25)
 
-**Branch**: `version1-[your-name]`
+**Required Branch**: `version1-[your-name]`
 
-**Core Features:**
+**Core Features to Implement:**
 
 - ✅ Add expenses with amount and description
 - ✅ Display list of all expenses in cards
@@ -107,18 +108,18 @@ git push origin main
 
 **Completion Criteria:**
 
-- All 25 steps completed
-- Application runs without errors
-- Data persists on page refresh
-- Responsive on mobile and desktop
+- All 25 steps must be completed
+- Application must run without errors
+- Data must persist on page refresh
+- Design must be responsive on mobile and desktop
 
 ---
 
 ### Version 2: Enhanced Tracker (Steps 26-55)
 
-**Branch**: `version2-[your-name]` (created from version1)
+**Required Branch**: `version2-[your-name]` (must be created from version1)
 
-**Additional Features:**
+**Additional Features to Implement:**
 
 - ✅ Multi-page application with React Router
 - ✅ Navigation menu with active states
@@ -135,18 +136,18 @@ git push origin main
 
 **Completion Criteria:**
 
-- All Version 1 features still working
-- Steps 26-55 completed
-- Navigation between pages functional
-- Filtering and search working correctly
+- All Version 1 features must still be working
+- Steps 26-55 must be completed
+- Navigation between pages must be functional
+- Filtering and search must work correctly
 
 ---
 
 ### Version 3: Professional Finance Manager (Steps 56-75)
 
-**Branch**: `version3-[your-name]` (created from version2)
+**Required Branch**: `version3-[your-name]` (must be created from version2)
 
-**Advanced Features:**
+**Advanced Features to Implement:**
 
 - ✅ Comprehensive dashboard with analytics
 - ✅ Visual charts for expense patterns
@@ -165,20 +166,20 @@ git push origin main
 
 **Completion Criteria:**
 
-- All Version 1 & 2 features still working
-- Steps 56-75 completed
-- Charts and analytics displaying correctly
-- Theme switching functional
-- Export/Import working properly
+- All Version 1 & 2 features must still be working
+- Steps 56-75 must be completed
+- Charts and analytics must display correctly
+- Theme switching must be functional
+- Export/Import must work properly
 
 ---
 
-## 📝 Development Steps
+## 📝 Implementation Steps
 
 ### Initial Setup Phase (Steps 1-10)
 
-**Step 1**: Create React Application  
-Choose and set up your preferred build tool - Vite (recommended for speed), RSBuild (for advanced configs), or CRA (familiar setup). Name the project "expense-tracker"
+**Step 1**: Create React Application
+Candidates must choose and set up their preferred build tool - Vite (recommended for speed), RSBuild (for advanced configs), or CRA (familiar setup). The project must be named "expense-tracker"
 
 **Step 2**: Install Tailwind CSS v4  
 Install Tailwind CSS v4 with its new architecture. Follow the v4 installation guide for your chosen build tool.
@@ -414,14 +415,15 @@ Implement memo, lazy loading, and code splitting
 
 ### 1. **Source Code Repository**
 
+Candidates must submit a Git repository containing:
 - Complete React application with all three versions implemented
 - Three separate branches: `version1-[your-name]`, `version2-[your-name]`, `version3-[your-name]`
 - Main branch with the final merged code
-- Clean commit history showing progression
+- Clean commit history demonstrating progression through all versions
 
-### 2. **README.md**
+### 2. **README.md Documentation**
 
-Include the following sections:
+Your submission must include a comprehensive README.md with the following sections:
 
 ```markdown
 # Expense Tracker - [Your Name]
@@ -471,23 +473,14 @@ Technical challenges and how you solved them
 What you would add with more time
 ```
 
-### 3. **Live Demo**
+### 3. **Code Quality Standards**
 
-Deploy your application to:
-
-- Vercel (recommended)
-- Netlify
-- GitHub Pages
-
-Include the live URL in your README
-
-### 4. **Code Quality**
-
+Your code must meet the following quality standards:
 - Clean, readable code with proper formatting
 - Meaningful variable and function names
-- Comments for complex logic
-- Consistent coding style
-- No console errors or warnings
+- Comments explaining complex logic
+- Consistent coding style throughout
+- No console errors or warnings in the browser console
 
 ---
 
@@ -513,12 +506,12 @@ Include the live URL in your README
 - **RSBuild**: Better for complex configurations
 - **CRA**: Familiar but slower than alternatives
 
-### Version Compatibility
+### Version Compatibility Requirements
 
 - **Version 2** must maintain all Version 1 features
 - **Version 3** must maintain all Version 1 & 2 features
-- Never break existing functionality when adding new features
-- Test previous features after each version completion
+- Candidates must not break existing functionality when adding new features
+- All previous features must be tested after each version completion
 
 ---
 
@@ -557,6 +550,8 @@ Include the live URL in your README
 
 ## 🚀 Getting Started Checklist
 
+Before beginning the assignment, candidates should:
+
 - [ ] Choose your build tool (Vite recommended)
 - [ ] Create new React project
 - [ ] Initialize Git repository
@@ -567,39 +562,22 @@ Include the live URL in your README
 - [ ] Commit regularly with clear messages
 - [ ] Complete Version 1 before moving to Version 2
 - [ ] Create new branch from previous version before starting next version
-- [ ] Deploy final version
 - [ ] Update README with all required information
+- [ ] Test all features across all versions before submission
 
 ---
 
-## 📞 Support
+## 📞 Questions and Clarifications
 
-If you have questions about:
+If you encounter questions during the assignment:
 
-- **Technical requirements**: Refer to official documentation
-- **Branch management**: Review Git workflow section
-- **Feature clarification**: Check the detailed steps
-- **Submission**: Review submission requirements
+- **Technical requirements**: Refer to official documentation for the respective libraries
+- **Branch management**: Review the Git workflow section above
+- **Feature clarification**: Check the detailed implementation steps
+- **Submission format**: Review the submission requirements section
+
+**Note:** This is an assessment of your independent problem-solving abilities. Use official documentation and your best judgment for implementation decisions.
 
 ---
 
-**Good luck with your development! Remember to commit early and commit often!** 🎉
-
-```
-
-This artifact provides candidates with:
-
-1. **Clear branch management strategy** with specific Git commands
-2. **Version-based development approach** showing progression
-3. **Detailed step-by-step instructions** for all 75 steps
-4. **Comprehensive submission requirements** including README template
-5. **Evaluation criteria** so they know how they'll be assessed
-6. **Getting started checklist** to help them begin
-
-The key improvements include:
-- Explicit Git workflow with exact commands
-- Branch naming convention: `version1-[name]`, `version2-[name]`, `version3-[name]`
-- Clear instruction to create each version from the previous one
-- Emphasis on maintaining backward compatibility
-- Structured submission requirements with README template
-```
+**Time Management Tip:** Commit your work regularly and ensure each version is complete before proceeding to the next!
