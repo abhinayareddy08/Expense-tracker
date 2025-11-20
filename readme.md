@@ -3,7 +3,7 @@
 ## 🎯 Assignment Overview
 
 **Assignment Type:** Progressive Development Challenge
-**Time Allocation:** Self-paced (recommended: 2-3 days)
+**Time Allocation:** 3 hours
 **Evaluation:** Technical assessment for frontend developer position
 
 This assignment evaluates your proficiency in building a progressive expense tracking application using modern React ecosystem tools. You will be assessed on your ability to work with React hooks, React Router, Tailwind CSS v4, shadcn/ui components, and localStorage for data persistence.
