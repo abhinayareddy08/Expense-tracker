@@ -7,8 +7,32 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ArrowUpRight } from "lucide-react";
-const Dashboard = () => {
+import { ArrowUpRight, Trash2 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from "@/components/ui/alert-dialog";
+import { Button } from "./ui/button";
+interface DashboardProps {
+  expenses: { description: string; amount: string }[];
+  onDeleteAll: () => void;
+}
+const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
+  const total = expenses.reduce((sum, expense) => {
+    return sum + Number(expense.amount);
+  }, 0);
+
+  const count = expenses.length;
+
   return (
     <div className="p-4">
       <Card className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white">
@@ -18,14 +42,48 @@ const Dashboard = () => {
             Total Expenses
           </CardTitle>
           <CardDescription></CardDescription>
-          <CardAction>Card Action</CardAction>
+          <CardAction>
+            {expenses.length > 0 && (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button className="bg-[#9c55ff] border border-red-100 text-white-400">
+                    <Trash2 />
+                    Clear All
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogPortal>
+                  <AlertDialogOverlay />
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This will permanently delete "All" expenses. This action
+                        cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => onDeleteAll()}
+                        className="bg-red-500 hover:bg-red-600"
+                      >
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialogPortal>
+              </AlertDialog>
+            )}
+          </CardAction>
         </CardHeader>
         <div className="space-2">
           <CardContent>
-            <p>0/-</p>
+            <p> ₹{total}</p>
           </CardContent>
           <CardFooter className="text-sm">
-            <p>0 transactions</p>
+            <p>
+              {count} {count === 1 ? "transaction" : "transactions"}
+            </p>
           </CardFooter>
         </div>
       </Card>

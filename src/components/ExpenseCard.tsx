@@ -2,14 +2,16 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import FormFields from "./FormFields";
-import { Button } from "@/components/ui/button";
 
-const ExpenseCard = () => {
+interface ExpenseCardProps {
+  onAdd: (description: string, amount: string) => void;
+}
+
+const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {
   return (
     <div className="p-4">
       <Card>
@@ -18,13 +20,8 @@ const ExpenseCard = () => {
           <CardDescription>Enter Your Expense Details Below</CardDescription>
         </CardHeader>
         <CardContent>
-          <FormFields />
+          <FormFields onAdd={onAdd} />
         </CardContent>
-        <CardFooter className="w-full">
-          <Button className="w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
-            +Add Expense
-          </Button>
-        </CardFooter>
       </Card>
     </div>
   );
