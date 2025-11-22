@@ -52,7 +52,15 @@ function App() {
               />
             }
           />
-          <Route path="transactions" element={<TransactionsPage />} />
+          <Route
+            path="transactions"
+            element={
+              <TransactionsPage
+                expenses={expenses}
+                onDeleteAll={handleDeleteAll}
+              />
+            }
+          />
         </Route>
         {/* <div className="p-4">
           <Card>
