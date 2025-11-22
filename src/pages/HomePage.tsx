@@ -1,11 +1,27 @@
-const HomePage = () => {
+import Dashboard from "@/components/Dashboard";
+import { Card } from "../components/ui/card";
+import ExpenseCard from "@/components/ExpenseCard";
+import ExpensesDisplay from "@/components/ExpensesDisplay";
+
+interface HomePageProps {
+  expenses: { description: string; amount: string }[];
+  onAdd: (description: string, amount: string) => void;
+  onDelete: (index: number) => void;
+  onDeleteAll: () => void;
+}
+
+const HomePage = ({
+  expenses,
+  onAdd,
+  onDelete,
+  onDeleteAll,
+}: HomePageProps) => {
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold">Home Page</h1>
-      <p className="text-gray-500 mt-2">
-        Dashboard content will go here in Step 30
-      </p>
-    </div>
+    <Card className="p-4">
+      <Dashboard expenses={expenses} onDeleteAll={onDeleteAll} />
+      <ExpenseCard onAdd={onAdd} />
+      <ExpensesDisplay expenses={expenses} onDelete={onDelete} />
+    </Card>
   );
 };
 
