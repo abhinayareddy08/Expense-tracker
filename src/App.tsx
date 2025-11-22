@@ -6,6 +6,8 @@ import "./index.css";
 // import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/NavBar";
+import HomePage from "./pages/HomePage";
+import TransactionsPage from "./pages/TransactionsPage";
 
 function App() {
   // const [expenses, setExpenses] = useState<
@@ -39,22 +41,8 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route
-            index
-            element={
-              <div className="p-4 text-center text-gray-500">
-                Dashboard Page - Coming in Step 30
-              </div>
-            }
-          />
-          <Route
-            path="transactions"
-            element={
-              <div className="p-4 text-center text-gray-500">
-                Transactions Page - Coming in Step 31
-              </div>
-            }
-          />
+          <Route index element={<HomePage />} />
+          <Route path="transactions" element={<TransactionsPage />} />
         </Route>
         {/* <div className="p-4">
           <Card>
