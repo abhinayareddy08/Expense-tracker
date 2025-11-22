@@ -1,11 +1,6 @@
-import { Delete, Trash, Trash2, Wallet } from "lucide-react";
+import { Trash2, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogPortal,
