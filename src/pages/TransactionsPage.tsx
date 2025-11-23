@@ -23,6 +23,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Categories } from "@/types/categories";
 
 interface TransactionsPageProps {
   expenses: Transaction[];
@@ -31,6 +33,8 @@ interface TransactionsPageProps {
 
 const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
   const [filterType, setFilterType] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterCategory, setFilterCategory] = useState<string>("all");
   return (
     <div className="p-4 max-w-[1500px] mx-auto">
       <Card>
@@ -70,7 +74,15 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
               </AlertDialog>
             )}
           </div>
-          <div className="px-4 pb-4">
+          <div className="flex items-center gap-4">
+            <Input
+              type="text"
+              placeholder="Search transactions..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="max-w-sm"
+            />
+
             <Select value={filterType} onValueChange={setFilterType}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Filter by type" />
@@ -79,6 +91,19 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
                 <SelectItem value="all">All Transactions</SelectItem>
                 <SelectItem value="income">Income Only</SelectItem>
                 <SelectItem value="expense">Expense Only</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={filterCategory} onValueChange={setFilterCategory}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Filter by category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                {Categories.map((category) => (
+                  <SelectItem key={category} value={category}>
+                    {category}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -93,8 +118,24 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
           <div className="space-y-2">
             {expenses
               .filter((expense) => {
-                if (filterType === "all") return true;
-                return expense.type === filterType;
+                if (filterType !== "all" && expense.type !== filterType) {
+                  return false;
+                }
+                if (
+                  filterCategory !== "all" &&
+                  expense.category !== filterCategory
+                ) {
+                  return false;
+                }
+                if (searchQuery) {
+                  const query = searchQuery.toLowerCase();
+                  return (
+                    expense.description.toLowerCase().includes(query) ||
+                    expense.category.toLowerCase().includes(query)
+                  );
+                }
+
+                return true;
               })
               .map((expense, index) => (
                 <Card key={index} className="p-4">
