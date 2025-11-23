@@ -5,12 +5,21 @@ import HomePage from "./pages/HomePage";
 import TransactionsPage from "./pages/TransactionsPage";
 import type { Transaction } from "./types/transaction";
 import useLocalStorage from "./hooks/useLocalStorage";
+import { useState, useEffect } from "react";
 
 function App() {
   const [expenses, setExpenses] = useLocalStorage<Transaction[]>(
     "expenses",
     []
   );
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleDelete = (index: number) => {
     const newExpenses = expenses.filter((_, i) => i !== index);
@@ -52,6 +61,7 @@ function App() {
                 onAdd={handleAdd}
                 onDelete={handleDelete}
                 onDeleteAll={handleDeleteAll}
+                isLoading={isLoading}
               />
             }
           />

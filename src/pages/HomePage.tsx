@@ -15,6 +15,7 @@ interface HomePageProps {
   ) => void;
   onDelete: (index: number) => void;
   onDeleteAll: () => void;
+  isLoading?: boolean;
 }
 
 const HomePage = ({
@@ -22,10 +23,15 @@ const HomePage = ({
   onAdd,
   onDelete,
   onDeleteAll,
+  isLoading = false,
 }: HomePageProps) => {
   return (
     <Card className="p-4">
-      <Dashboard expenses={expenses} onDeleteAll={onDeleteAll} />
+      <Dashboard
+        expenses={expenses}
+        onDeleteAll={onDeleteAll}
+        isLoading={isLoading}
+      />
       <ExpenseCard onAdd={onAdd} />
       <ExpensesDisplay expenses={expenses} onDelete={onDelete} />
     </Card>

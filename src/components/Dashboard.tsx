@@ -1,8 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Transaction } from "@/types/transaction";
+import { Skeleton } from "@/components/ui/skeleton";
 interface DashboardProps {
   expenses: Transaction[];
   onDeleteAll: () => void;
+  isLoading?: boolean;
 }
 import {
   ArrowUpRight,
@@ -12,7 +14,45 @@ import {
   Trash2,
 } from "lucide-react";
 
-const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
+const DashboardSkeleton = () => {
+  return (
+    <div className="p-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        {[...Array(4)].map((_, i) => (
+          <Card key={i}>
+            <CardHeader>
+              <Skeleton className="h-4 w-24" />
+            </CardHeader>
+            <CardContent>
+              <Skeleton className="h-10 w-32" />
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <Card className="mb-4">
+        <CardHeader>
+          <Skeleton className="h-6 w-48" />
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="text-center p-4">
+                <Skeleton className="h-4 w-32 mx-auto mb-2" />
+                <Skeleton className="h-8 w-24 mx-auto" />
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+const Dashboard = ({
+  expenses,
+  onDeleteAll,
+  isLoading = false,
+}: DashboardProps) => {
   const totalIncome = expenses
     .filter((expense) => expense.type === "income")
     .reduce((sum, expense) => sum + expense.amount, 0);
@@ -43,6 +83,9 @@ const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
     .reduce((sum, expense) => sum + expense.amount, 0);
 
   const monthlyBalance = monthlyIncome - monthlyExpense;
+  if (isLoading) {
+    return <DashboardSkeleton />;
+  }
 
   return (
     <div className="p-4">
