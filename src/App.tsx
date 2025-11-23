@@ -71,6 +71,7 @@ function App() {
               <TransactionsPage
                 expenses={expenses}
                 onDeleteAll={handleDeleteAll}
+                onDelete={handleDelete}
               />
             }
           />

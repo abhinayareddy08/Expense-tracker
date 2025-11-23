@@ -45,9 +45,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 interface TransactionsPageProps {
   expenses: Transaction[];
   onDeleteAll: () => void;
+  onDelete?: (index: number) => void;
 }
 
-const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
+const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageProps) => {
   const [filterType, setFilterType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState<string>("all");
@@ -92,13 +93,13 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
               </AlertDialog>
             )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-2">
             <Input
               type="text"
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="text-sm col-span-1 sm:col-span-2 lg:col-span-1"
+              className="text-sm"
             />
 
             <Select value={filterType} onValueChange={setFilterType}>
@@ -157,6 +158,7 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
                       <TableHead className="hidden sm:table-cell text-xs sm:text-sm">Category</TableHead>
                       <TableHead className="hidden md:table-cell text-xs sm:text-sm">Date</TableHead>
                       <TableHead className="text-right text-xs sm:text-sm">Amount</TableHead>
+                      <TableHead className="text-center text-xs sm:text-sm">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -211,144 +213,148 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
                       })
                       .map((expense, index) => (
                         <Popover key={index}>
-                          <PopoverTrigger asChild>
-                            <TableRow className="cursor-pointer hover:bg-gray-50">
-                              <TableCell className="py-2 sm:py-4">
-                                <Badge
-                                  variant={
-                                    expense.type === "income"
-                                      ? "default"
-                                      : "destructive"
-                                  }
-                                  className={`text-xs ${
-                                    expense.type === "income"
-                                      ? "bg-green-500"
-                                      : "bg-red-500"
-                                  }`}
-                                >
-                                  {expense.type === "income"
-                                    ? "Inc"
-                                    : "Exp"}
-                                </Badge>
-                              </TableCell>
+    <PopoverTrigger asChild>
+      <TableRow className="cursor-pointer hover:bg-gray-50 transition-colors duration-200">
+        {/* Type Column */}
+        <TableCell className="py-2 sm:py-4">
+          <Badge
+            variant={expense.type === "income" ? "default" : "destructive"}
+            className={`text-xs ${
+              expense.type === "income" ? "bg-green-500" : "bg-red-500"
+            }`}
+          >
+            {expense.type === "income" ? "Inc" : "Exp"}
+          </Badge>
+        </TableCell>
 
-                              <TableCell className="font-medium text-xs sm:text-sm py-2 sm:py-4">
-                                <div className="max-w-[120px] sm:max-w-none truncate">
-                                  {expense.description}
-                                </div>
-                              </TableCell>
+        {/* Description Column */}
+        <TableCell className="font-medium text-xs sm:text-sm py-2 sm:py-4">
+          <div className="max-w-[120px] sm:max-w-none truncate">
+            {expense.description}
+          </div>
+        </TableCell>
 
-                              <TableCell className="hidden sm:table-cell py-2 sm:py-4">
-                                <Badge variant="outline" className="text-xs">
-                                  {expense.category}
-                                </Badge>
-                              </TableCell>
+        {/* Category Column */}
+        <TableCell className="hidden sm:table-cell py-2 sm:py-4">
+          <Badge variant="outline" className="text-xs">
+            {expense.category}
+          </Badge>
+        </TableCell>
 
-                              <TableCell className="hidden md:table-cell text-xs text-gray-600 py-2 sm:py-4">
-                                {new Date(expense.date).toLocaleDateString(
-                                  "default",
-                                  {
-                                    month: "short",
-                                    day: "numeric",
-                                    year: "numeric",
-                                  }
-                                )}
-                              </TableCell>
+        {/* Date Column */}
+        <TableCell className="hidden md:table-cell text-xs text-gray-600 py-2 sm:py-4">
+          {new Date(expense.date).toLocaleDateString("default", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })}
+        </TableCell>
 
-                              <TableCell className="text-right py-2 sm:py-4">
-                                <span
-                                  className={`font-semibold text-xs sm:text-sm ${
-                                    expense.type === "income"
-                                      ? "text-green-600"
-                                      : "text-red-600"
-                                  }`}
-                                >
-                                  {expense.type === "income" ? "+" : "-"}₹
-                                  {expense.amount.toFixed(2)}
-                                </span>
-                              </TableCell>
-                            </TableRow>
-                          </PopoverTrigger>
+        {/* Amount Column */}
+        <TableCell className="text-right py-2 sm:py-4">
+          <span
+            className={`font-semibold text-xs sm:text-sm ${
+              expense.type === "income" ? "text-green-600" : "text-red-600"
+            }`}
+          >
+            {expense.type === "income" ? "+" : "-"}₹
+            {expense.amount.toFixed(2)}
+          </span>
+        </TableCell>
 
-                          <PopoverContent className="w-80" align="end">
-                            <div className="space-y-3">
-                              <div className="flex items-center justify-between border-b pb-2">
-                                <h3 className="font-semibold text-lg">
-                                  {expense.description}
-                                </h3>
-                                <Badge
-                                  variant={
-                                    expense.type === "income"
-                                      ? "default"
-                                      : "destructive"
-                                  }
-                                  className={
-                                    expense.type === "income"
-                                      ? "bg-green-500"
-                                      : ""
-                                  }
-                                >
-                                  {expense.type === "income"
-                                    ? "Income"
-                                    : "Expense"}
-                                </Badge>
-                              </div>
+        {/* Actions Column */}
+        <TableCell className="text-center py-2 sm:py-4">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-red-500 hover:text-red-600 hover:bg-red-50"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogPortal>
+              <AlertDialogOverlay />
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will permanently delete this transaction. This action
+                    cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    onClick={() => onDelete && onDelete(index)}
+                    className="bg-red-500 hover:bg-red-600"
+                  >
+                    Delete
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialogPortal>
+          </AlertDialog>
+        </TableCell>
+      </TableRow>
+    </PopoverTrigger>
 
-                              <div className="flex items-center gap-2">
-                                <DollarSign className="h-4 w-4 text-gray-500" />
-                                <span className="text-sm text-gray-600">
-                                  Amount:
-                                </span>
-                                <span
-                                  className={`text-xl font-bold ${
-                                    expense.type === "income"
-                                      ? "text-green-600"
-                                      : "text-red-600"
-                                  }`}
-                                >
-                                  {expense.type === "income" ? "+" : "-"}₹
-                                  {expense.amount.toFixed(2)}
-                                </span>
-                              </div>
+    {/* Popover Content */}
+    <PopoverContent className="w-80" align="end">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between border-b pb-2">
+          <h3 className="font-semibold text-lg">{expense.description}</h3>
+          <Badge
+            variant={expense.type === "income" ? "default" : "destructive"}
+            className={expense.type === "income" ? "bg-green-500" : ""}
+          >
+            {expense.type === "income" ? "Income" : "Expense"}
+          </Badge>
+        </div>
 
-                              <div className="flex items-center gap-2">
-                                <Tag className="h-4 w-4 text-gray-500" />
-                                <span className="text-sm text-gray-600">
-                                  Category:
-                                </span>
-                                <Badge variant="outline">
-                                  {expense.category}
-                                </Badge>
-                              </div>
+        <div className="flex items-center gap-2">
+          <DollarSign className="h-4 w-4 text-gray-500" />
+          <span className="text-sm text-gray-600">Amount:</span>
+          <span
+            className={`text-xl font-bold ${
+              expense.type === "income" ? "text-green-600" : "text-red-600"
+            }`}
+          >
+            {expense.type === "income" ? "+" : "-"}₹{expense.amount.toFixed(2)}
+          </span>
+        </div>
 
-                              <div className="flex items-center gap-2">
-                                <Calendar className="h-4 w-4 text-gray-500" />
-                                <span className="text-sm text-gray-600">
-                                  Date:
-                                </span>
-                                <span className="text-sm font-medium">
-                                  {new Date(expense.date).toLocaleString(
-                                    "default",
-                                    {
-                                      weekday: "short",
-                                      year: "numeric",
-                                      month: "short",
-                                      day: "numeric",
-                                      hour: "2-digit",
-                                      minute: "2-digit",
-                                    }
-                                  )}
-                                </span>
-                              </div>
+        <div className="flex items-center gap-2">
+          <Tag className="h-4 w-4 text-gray-500" />
+          <span className="text-sm text-gray-600">Category:</span>
+          <Badge variant="outline">{expense.category}</Badge>
+        </div>
 
-                              <div className="pt-2 border-t">
-                                <span className="text-xs text-gray-400">
-                                  Transaction ID: {expense.id}
-                                </span>
-                              </div>
-                            </div>
-                          </PopoverContent>
-                        </Popover>
+        <div className="flex items-center gap-2">
+          <Calendar className="h-4 w-4 text-gray-500" />
+          <span className="text-sm text-gray-600">Date:</span>
+          <span className="text-sm font-medium">
+            {new Date(expense.date).toLocaleString("default", {
+              weekday: "short",
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </span>
+        </div>
+
+        <div className="pt-2 border-t">
+          <span className="text-xs text-gray-400">
+            Transaction ID: {expense.id}
+          </span>
+        </div>
+      </div>
+    </PopoverContent>
+  </Popover>
                       ))}
                   </TableBody>
                 </Table>
