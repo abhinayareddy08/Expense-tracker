@@ -24,6 +24,25 @@ const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
   const balance = totalIncome - totalExpense;
 
   const count = expenses.length;
+  const currentMonth = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+  const monthlyTransactions = expenses.filter((expense) => {
+    const expenseDate = new Date(expense.date);
+    return (
+      expenseDate.getMonth() === currentMonth &&
+      expenseDate.getFullYear() === currentYear
+    );
+  });
+
+  const monthlyIncome = monthlyTransactions
+    .filter((expense) => expense.type === "income")
+    .reduce((sum, expense) => sum + expense.amount, 0);
+
+  const monthlyExpense = monthlyTransactions
+    .filter((expense) => expense.type === "expense")
+    .reduce((sum, expense) => sum + expense.amount, 0);
+
+  const monthlyBalance = monthlyIncome - monthlyExpense;
 
   return (
     <div className="p-4">
@@ -71,6 +90,38 @@ const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
           </CardContent>
         </Card>
       </div>
+      <Card className="mb-4">
+        <CardHeader>
+          <CardTitle className="text-lg flex items-center justify-between">
+            This Month
+            <span className="text-sm font-normal text-gray-500">
+              {monthlyTransactions.length} transactions
+            </span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="text-center p-4 bg-green-50 rounded-lg">
+              <p className="text-sm text-gray-600 mb-1">Monthly Income</p>
+              <p className="text-xl font-semibold text-green-600">
+                ₹{monthlyIncome}
+              </p>
+            </div>
+            <div className="text-center p-4 bg-red-50 rounded-lg">
+              <p className="text-sm text-gray-600 mb-1">Monthly Expenses</p>
+              <p className="text-xl font-semibold text-red-600">
+                ₹{monthlyExpense}
+              </p>
+            </div>
+            <div className="text-center p-4 bg-purple-50 rounded-lg">
+              <p className="text-sm text-gray-600 mb-1">Monthly Balance</p>
+              <p className="text-xl font-semibold text-purple-600">
+                ₹{monthlyBalance}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
