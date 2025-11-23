@@ -12,13 +12,22 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Categories } from "@/types/categories";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar as CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
 
 interface FormFieldsProps {
   onAdd: (
     description: string,
     amount: string,
     type: "income" | "expense",
-    category: string
+    category: string,
+    date: Date
   ) => void;
 }
 const FormFields = ({ onAdd }: FormFieldsProps) => {
@@ -26,14 +35,16 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
   const [amount, setAmount] = useState("");
   const [type, setType] = useState<"income" | "expense">("expense");
   const [category, setCategory] = useState("Uncategorized");
+  const [date, setDate] = useState<Date>(new Date());
 
   const handleAdd = () => {
     if (description.trim() !== "" && amount.trim() !== "") {
-      onAdd(description, amount, type, category);
+      onAdd(description, amount, type, category, date);
       setDescription("");
       setAmount("");
       setType("expense");
       setCategory("Uncategorized");
+      setDate(new Date());
     }
   };
 
@@ -83,6 +94,27 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
               ))}
             </SelectContent>
           </Select>
+        </Field>
+        <Field>
+          <FieldLabel>Date</FieldLabel>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className="w-full justify-start text-left font-normal"
+              >
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {format(date, "PPP")}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={date}
+                onSelect={(d) => d && setDate(d)}
+              />
+            </PopoverContent>
+          </Popover>
         </Field>
         <Field>
           <FieldLabel htmlFor="name">Amount(/-)</FieldLabel>

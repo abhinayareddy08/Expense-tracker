@@ -113,6 +113,9 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
                       >
                         {expense.type === "income" ? "Income" : "Expense"}
                       </p>
+                      <p className="text-xs text-gray-400">
+                        {new Date(expense.date).toLocaleDateString()}
+                      </p>
                     </div>
                     <p
                       className={`text-lg font-semibold ${

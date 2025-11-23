@@ -52,12 +52,8 @@ const ExpensesDisplay = ({ expenses, onDelete }: ExpensesDisplayProps) => {
                   </p>
                   <p className="font-medium">{item.description}</p>
                   <p className="text-xs text-gray-500">{item.category}</p>
-                  <p
-                    className={`text-sm ${
-                      item.type === "income" ? "text-green-500" : "text-red-500"
-                    }`}
-                  >
-                    {item.type === "income" ? "Income" : "Expense"}
+                  <p className="text-xs text-gray-400">
+                    {new Date(item.date).toLocaleDateString()}
                   </p>
                   <p
                     className={`text-sm text-gray-600 ${

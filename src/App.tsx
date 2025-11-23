@@ -25,7 +25,8 @@ function App() {
     description: string,
     amount: string,
     type: "income" | "expense",
-    category: string
+    category: string,
+    date: Date
   ) => {
     const newTransaction: Transaction = {
       id: Date.now().toString(),
@@ -33,7 +34,7 @@ function App() {
       description: description,
       category: category,
       amount: Number(amount),
-      date: new Date().toISOString(),
+      date: date.toISOString(),
     };
 
     setExpenses([...expenses, newTransaction]);
