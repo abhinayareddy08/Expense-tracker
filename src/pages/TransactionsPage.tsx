@@ -15,6 +15,14 @@ import {
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
 import type { Transaction } from "@/types/transaction";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useState } from "react";
 
 interface TransactionsPageProps {
   expenses: Transaction[];
@@ -22,6 +30,7 @@ interface TransactionsPageProps {
 }
 
 const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
+  const [filterType, setFilterType] = useState<string>("all");
   return (
     <div className="p-4 max-w-[1500px] mx-auto">
       <Card>
@@ -61,6 +70,18 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
               </AlertDialog>
             )}
           </div>
+          <div className="px-4 pb-4">
+            <Select value={filterType} onValueChange={setFilterType}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Filter by type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Transactions</SelectItem>
+                <SelectItem value="income">Income Only</SelectItem>
+                <SelectItem value="expense">Expense Only</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </Card>
       <div className="mt-4">
@@ -70,34 +91,41 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
           </p>
         ) : (
           <div className="space-y-2">
-            {expenses.map((expense, index) => (
-              <Card key={index} className="p-4">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="font-medium">{expense.description}</p>
-                    <p className="text-xs text-gray-500">{expense.category}</p>
+            {expenses
+              .filter((expense) => {
+                if (filterType === "all") return true;
+                return expense.type === filterType;
+              })
+              .map((expense, index) => (
+                <Card key={index} className="p-4">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="font-medium">{expense.description}</p>
+                      <p className="text-xs text-gray-500">
+                        {expense.category}
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          expense.type === "income"
+                            ? "text-green-500"
+                            : "text-red-500"
+                        }`}
+                      >
+                        {expense.type === "income" ? "Income" : "Expense"}
+                      </p>
+                    </div>
                     <p
-                      className={`text-sm ${
+                      className={`text-lg font-semibold ${
                         expense.type === "income"
                           ? "text-green-500"
                           : "text-red-500"
                       }`}
                     >
-                      {expense.type === "income" ? "Income" : "Expense"}
+                      {expense.type === "income" ? "+" : "-"}₹{expense.amount}
                     </p>
                   </div>
-                  <p
-                    className={`text-lg font-semibold ${
-                      expense.type === "income"
-                        ? "text-green-500"
-                        : "text-red-500"
-                    }`}
-                  >
-                    {expense.type === "income" ? "+" : "-"}₹{expense.amount}
-                  </p>
-                </div>
-              </Card>
-            ))}
+                </Card>
+              ))}
           </div>
         )}
       </div>

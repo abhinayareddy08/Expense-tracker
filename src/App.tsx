@@ -64,21 +64,6 @@ function App() {
             }
           />
         </Route>
-        {/* <div className="p-4">
-          <Card>
-            <div className="space-y-1">
-              <CardTitle className="text-center text-2xl mb-4">
-                Expense Tracker
-              </CardTitle>
-              <CardDescription className="text-center">
-                Manage your daily expenses with this expense tracker
-              </CardDescription>
-            </div>
-            <ExpenseCard onAdd={handleAdd} />
-            <Dashboard expenses={expenses} onDeleteAll={handleDeleteAll} />
-            <ExpensesDisplay expenses={expenses} onDelete={handleDelete} />
-          </Card>
-        </div> */}
       </Routes>
     </BrowserRouter>
   );
