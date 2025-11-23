@@ -74,6 +74,8 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
               <Card key={index} className="p-4">
                 <div className="flex justify-between items-center">
                   <div>
+                    <p className="font-medium">{expense.description}</p>
+                    <p className="text-xs text-gray-500">{expense.category}</p>
                     <p
                       className={`text-sm ${
                         expense.type === "income"
@@ -83,7 +85,6 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
                     >
                       {expense.type === "income" ? "Income" : "Expense"}
                     </p>
-                    <p className="text-sm text-gray-500">Expense</p>
                   </div>
                   <p
                     className={`text-lg font-semibold ${

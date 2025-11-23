@@ -50,6 +50,15 @@ const ExpensesDisplay = ({ expenses, onDelete }: ExpensesDisplayProps) => {
                   >
                     {item.type === "income" ? "Income" : "Expense"}
                   </p>
+                  <p className="font-medium">{item.description}</p>
+                  <p className="text-xs text-gray-500">{item.category}</p>
+                  <p
+                    className={`text-sm ${
+                      item.type === "income" ? "text-green-500" : "text-red-500"
+                    }`}
+                  >
+                    {item.type === "income" ? "Income" : "Expense"}
+                  </p>
                   <p
                     className={`text-sm text-gray-600 ${
                       item.type === "income" ? "text-green-500" : "text-red-500"

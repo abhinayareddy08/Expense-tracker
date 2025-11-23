@@ -11,7 +11,8 @@ interface ExpenseCardProps {
   onAdd: (
     description: string,
     amount: string,
-    type: "income" | "expense"
+    type: "income" | "expense",
+    category: string
   ) => void;
 }
 const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {

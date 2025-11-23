@@ -24,13 +24,14 @@ function App() {
   const handleAdd = (
     description: string,
     amount: string,
-    type: "income" | "expense"
+    type: "income" | "expense",
+    category: string
   ) => {
     const newTransaction: Transaction = {
       id: Date.now().toString(),
       type: type,
       description: description,
-      category: "Uncategorized",
+      category: category,
       amount: Number(amount),
       date: new Date().toISOString(),
     };

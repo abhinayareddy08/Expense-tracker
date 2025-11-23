@@ -4,25 +4,36 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Categories } from "@/types/categories";
 
 interface FormFieldsProps {
   onAdd: (
     description: string,
     amount: string,
-    type: "income" | "expense"
+    type: "income" | "expense",
+    category: string
   ) => void;
 }
 const FormFields = ({ onAdd }: FormFieldsProps) => {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState<"income" | "expense">("expense");
+  const [category, setCategory] = useState("Uncategorized");
 
   const handleAdd = () => {
     if (description.trim() !== "" && amount.trim() !== "") {
-      onAdd(description, amount, type);
+      onAdd(description, amount, type, category);
       setDescription("");
       setAmount("");
       setType("expense");
+      setCategory("Uncategorized");
     }
   };
 
@@ -57,6 +68,21 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
+        </Field>
+        <Field>
+          <FieldLabel>Category</FieldLabel>
+          <Select value={category} onValueChange={setCategory}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select category" />
+            </SelectTrigger>
+            <SelectContent>
+              {Categories.map((cat) => (
+                <SelectItem key={cat} value={cat}>
+                  {cat}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Field>
         <Field>
           <FieldLabel htmlFor="name">Amount(/-)</FieldLabel>

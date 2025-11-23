@@ -9,7 +9,8 @@ interface HomePageProps {
   onAdd: (
     description: string,
     amount: string,
-    type: "income" | "expense"
+    type: "income" | "expense",
+    category: string
   ) => void;
   onDelete: (index: number) => void;
   onDeleteAll: () => void;
