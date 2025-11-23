@@ -28,9 +28,15 @@ interface DashboardProps {
   onDeleteAll: () => void;
 }
 const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
-  const total = expenses.reduce((sum, expense) => {
-    return sum + Number(expense.amount);
-  }, 0);
+  const totalIncome = expenses
+    .filter((expense) => expense.type === "income")
+    .reduce((sum, expense) => sum + expense.amount, 0);
+
+  const totalExpense = expenses
+    .filter((expense) => expense.type === "expense")
+    .reduce((sum, expense) => sum + expense.amount, 0);
+
+  const balance = totalIncome - totalExpense;
 
   const count = expenses.length;
 
@@ -40,7 +46,7 @@ const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
         <CardHeader>
           <CardTitle className="flex items-center gap-1">
             <ArrowUpRight size={24} />
-            Total Expenses
+            Balance
           </CardTitle>
           <CardDescription></CardDescription>
           <CardAction>
@@ -79,7 +85,7 @@ const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
         </CardHeader>
         <div className="space-2">
           <CardContent>
-            <p> ₹{total}</p>
+            <p> ₹{balance}</p>
           </CardContent>
           <CardFooter className="text-sm">
             <p>
