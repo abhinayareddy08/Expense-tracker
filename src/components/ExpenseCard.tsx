@@ -18,13 +18,13 @@ interface ExpenseCardProps {
 }
 const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {
   return (
-    <div className="p-4">
+    <div className="p-2 sm:p-4">
       <Card>
-        <CardHeader className="border-b-2 p-4">
-          <CardTitle>+ Add New Expense</CardTitle>
-          <CardDescription>Enter Your Expense Details Below</CardDescription>
+        <CardHeader className="border-b-2 p-3 sm:p-4">
+          <CardTitle className="text-lg sm:text-xl">+ Add New Transaction</CardTitle>
+          <CardDescription className="text-sm">Enter Your Transaction Details Below</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-2 sm:p-6">
           <FormFields onAdd={onAdd} />
         </CardContent>
       </Card>

@@ -26,7 +26,7 @@ const HomePage = ({
   isLoading = false,
 }: HomePageProps) => {
   return (
-    <Card className="p-4">
+    <Card className="p-2 sm:p-4">
       <Dashboard
         expenses={expenses}
         onDeleteAll={onDeleteAll}

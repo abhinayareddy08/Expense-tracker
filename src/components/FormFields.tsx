@@ -49,46 +49,47 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
   };
 
   return (
-    <FieldSet className="p-4">
-      <FieldGroup>
+    <FieldSet className="p-2 sm:p-4">
+      <FieldGroup className="space-y-3 sm:space-y-4">
         <Field>
-          <FieldLabel>Transaction Type</FieldLabel>
+          <FieldLabel className="text-sm sm:text-base">Transaction Type</FieldLabel>
           <RadioGroup
             value={type}
             onValueChange={(value) => setType(value as "income" | "expense")}
           >
-            <div className="flex gap-4">
+            <div className="flex gap-3 sm:gap-4">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="expense" id="expense" />
-                <Label htmlFor="expense">Expense</Label>
+                <Label htmlFor="expense" className="text-sm sm:text-base">Expense</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="income" id="income" />
-                <Label htmlFor="income">Income</Label>
+                <Label htmlFor="income" className="text-sm sm:text-base">Income</Label>
               </div>
             </div>
           </RadioGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="name">Description</FieldLabel>
+          <FieldLabel htmlFor="name" className="text-sm sm:text-base">Description</FieldLabel>
           <Input
             type="string"
             id="name"
             autoComplete="off"
-            placeholder="e.g milk,Grocery shopping"
+            placeholder="e.g milk, Grocery shopping"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
+            className="text-sm sm:text-base"
           />
         </Field>
         <Field>
-          <FieldLabel>Category</FieldLabel>
+          <FieldLabel className="text-sm sm:text-base">Category</FieldLabel>
           <Select value={category} onValueChange={setCategory}>
-            <SelectTrigger>
+            <SelectTrigger className="text-sm sm:text-base">
               <SelectValue placeholder="Select category" />
             </SelectTrigger>
             <SelectContent>
               {Categories.map((cat) => (
-                <SelectItem key={cat} value={cat}>
+                <SelectItem key={cat} value={cat} className="text-sm sm:text-base">
                   {cat}
                 </SelectItem>
               ))}
@@ -96,14 +97,14 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>Date</FieldLabel>
+          <FieldLabel className="text-sm sm:text-base">Date</FieldLabel>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-start text-left font-normal"
+                className="w-full justify-start text-left font-normal text-sm sm:text-base"
               >
-                <CalendarIcon className="mr-2 h-4 w-4" />
+                <CalendarIcon className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 {format(date, "PPP")}
               </Button>
             </PopoverTrigger>
@@ -117,7 +118,7 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
           </Popover>
         </Field>
         <Field>
-          <FieldLabel htmlFor="name">Amount(/-)</FieldLabel>
+          <FieldLabel htmlFor="name" className="text-sm sm:text-base">Amount(/-)</FieldLabel>
           <Input
             type="number"
             id="name"
@@ -125,12 +126,13 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
             placeholder="0/-"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            className="text-sm sm:text-base"
           />
         </Field>
       </FieldGroup>
       <Button
         onClick={handleAdd}
-        className="w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
+        className="w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 mt-4 text-sm sm:text-base py-2 sm:py-3"
       >
         +Add Transaction
       </Button>
