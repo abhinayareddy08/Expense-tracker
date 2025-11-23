@@ -14,9 +14,10 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
+import type { Transaction } from "@/types/transaction";
 
 interface TransactionsPageProps {
-  expenses: { description: string; amount: string }[];
+  expenses: Transaction[];
   onDeleteAll: () => void;
 }
 

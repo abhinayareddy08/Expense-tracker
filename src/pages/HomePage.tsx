@@ -2,9 +2,9 @@ import Dashboard from "@/components/Dashboard";
 import { Card } from "../components/ui/card";
 import ExpenseCard from "@/components/ExpenseCard";
 import ExpensesDisplay from "@/components/ExpensesDisplay";
-
+import type { Transaction } from "@/types/transaction";
 interface HomePageProps {
-  expenses: { description: string; amount: string }[];
+  expenses: Transaction[];
   onAdd: (description: string, amount: string) => void;
   onDelete: (index: number) => void;
   onDeleteAll: () => void;

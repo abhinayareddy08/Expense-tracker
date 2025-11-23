@@ -1,28 +1,16 @@
 import "./index.css";
-import ExpenseCard from "./components/ExpenseCard";
-import Dashboard from "./components/Dashboard";
-import ExpensesDisplay from "./components/ExpensesDisplay";
-
-import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/NavBar";
 import HomePage from "./pages/HomePage";
 import TransactionsPage from "./pages/TransactionsPage";
+import type { Transaction } from "./types/transaction";
+import useLocalStorage from "./hooks/useLocalStorage";
 
 function App() {
-  const [expenses, setExpenses] = useState<
-    { description: string; amount: string }[]
-  >(() => {
-    const saved = localStorage.getItem("expenses");
-    if (saved) {
-      return JSON.parse(saved);
-    }
-    return [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-  }, [expenses]);
+  const [expenses, setExpenses] = useLocalStorage<Transaction[]>(
+    "expenses",
+    []
+  );
 
   const handleDelete = (index: number) => {
     const newExpenses = expenses.filter((_, i) => i !== index);
@@ -34,7 +22,16 @@ function App() {
   };
 
   const handleAdd = (description: string, amount: string) => {
-    setExpenses([...expenses, { description, amount }]);
+    const newTransaction: Transaction = {
+      id: Date.now().toString(),
+      type: "expense",
+      description: description,
+      category: "Uncategorized",
+      amount: Number(amount),
+      date: new Date().toISOString(),
+    };
+
+    setExpenses([...expenses, newTransaction]);
   };
 
   return (

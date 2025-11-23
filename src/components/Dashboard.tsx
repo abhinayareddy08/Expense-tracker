@@ -22,8 +22,9 @@ import {
   AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
 import { Button } from "./ui/button";
+import type { Transaction } from "@/types/transaction";
 interface DashboardProps {
-  expenses: { description: string; amount: string }[];
+  expenses: Transaction[];
   onDeleteAll: () => void;
 }
 const Dashboard = ({ expenses, onDeleteAll }: DashboardProps) => {
