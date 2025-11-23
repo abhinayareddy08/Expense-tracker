@@ -74,11 +74,25 @@ const TransactionsPage = ({ expenses, onDeleteAll }: TransactionsPageProps) => {
               <Card key={index} className="p-4">
                 <div className="flex justify-between items-center">
                   <div>
-                    <p className="font-medium">{expense.description}</p>
+                    <p
+                      className={`text-sm ${
+                        expense.type === "income"
+                          ? "text-green-500"
+                          : "text-red-500"
+                      }`}
+                    >
+                      {expense.type === "income" ? "Income" : "Expense"}
+                    </p>
                     <p className="text-sm text-gray-500">Expense</p>
                   </div>
-                  <p className="text-lg font-semibold text-red-500">
-                    -₹{expense.amount}
+                  <p
+                    className={`text-lg font-semibold ${
+                      expense.type === "income"
+                        ? "text-green-500"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {expense.type === "income" ? "+" : "-"}₹{expense.amount}
                   </p>
                 </div>
               </Card>

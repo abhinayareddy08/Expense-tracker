@@ -8,9 +8,12 @@ import {
 import FormFields from "./FormFields";
 
 interface ExpenseCardProps {
-  onAdd: (description: string, amount: string) => void;
+  onAdd: (
+    description: string,
+    amount: string,
+    type: "income" | "expense"
+  ) => void;
 }
-
 const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {
   return (
     <div className="p-4">

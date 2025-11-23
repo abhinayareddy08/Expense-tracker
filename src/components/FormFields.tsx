@@ -2,26 +2,51 @@ import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 
 interface FormFieldsProps {
-  onAdd: (description: string, amount: string) => void;
+  onAdd: (
+    description: string,
+    amount: string,
+    type: "income" | "expense"
+  ) => void;
 }
-
 const FormFields = ({ onAdd }: FormFieldsProps) => {
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
+  const [type, setType] = useState<"income" | "expense">("expense");
 
   const handleAdd = () => {
     if (description.trim() !== "" && amount.trim() !== "") {
-      onAdd(description, amount);
+      onAdd(description, amount, type);
       setDescription("");
       setAmount("");
+      setType("expense");
     }
   };
 
   return (
     <FieldSet className="p-4">
       <FieldGroup>
+        <Field>
+          <FieldLabel>Transaction Type</FieldLabel>
+          <RadioGroup
+            value={type}
+            onValueChange={(value) => setType(value as "income" | "expense")}
+          >
+            <div className="flex gap-4">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="expense" id="expense" />
+                <Label htmlFor="expense">Expense</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="income" id="income" />
+                <Label htmlFor="income">Income</Label>
+              </div>
+            </div>
+          </RadioGroup>
+        </Field>
         <Field>
           <FieldLabel htmlFor="name">Description</FieldLabel>
           <Input
@@ -49,7 +74,7 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
         onClick={handleAdd}
         className="w-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"
       >
-        +Add Expense
+        +Add Transaction
       </Button>
     </FieldSet>
   );

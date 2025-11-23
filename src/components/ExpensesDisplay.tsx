@@ -43,8 +43,20 @@ const ExpensesDisplay = ({ expenses, onDelete }: ExpensesDisplayProps) => {
             <Card key={index} className="flex justify-between">
               <div className="flex items-center justify-between w-full p-4">
                 <div>
-                  <p className="font-medium">{item.description}</p>
-                  <p className="text-sm text-gray-600">₹ {item.amount}</p>
+                  <p
+                    className={`text-sm ${
+                      item.type === "income" ? "text-green-500" : "text-red-500"
+                    }`}
+                  >
+                    {item.type === "income" ? "Income" : "Expense"}
+                  </p>
+                  <p
+                    className={`text-sm text-gray-600 ${
+                      item.type === "income" ? "text-green-500" : "text-red-500"
+                    }`}
+                  >
+                    {item.type === "income" ? "+" : "-"}₹ {item.amount}
+                  </p>
                 </div>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>

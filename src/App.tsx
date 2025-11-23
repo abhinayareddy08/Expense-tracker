@@ -21,10 +21,14 @@ function App() {
     setExpenses([]);
   };
 
-  const handleAdd = (description: string, amount: string) => {
+  const handleAdd = (
+    description: string,
+    amount: string,
+    type: "income" | "expense"
+  ) => {
     const newTransaction: Transaction = {
       id: Date.now().toString(),
-      type: "expense",
+      type: type,
       description: description,
       category: "Uncategorized",
       amount: Number(amount),
