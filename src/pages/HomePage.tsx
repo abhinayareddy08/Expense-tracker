@@ -33,7 +33,6 @@ const HomePage = ({
   onDeleteAll,
   isLoading = false,
 }: HomePageProps) => {
-  // Calculate this month's data
   const currentMonth = new Date().getMonth();
   const currentYear = new Date().getFullYear();
 
@@ -63,23 +62,18 @@ const HomePage = ({
 
   return (
     <div className="p-4 max-w-[1500px] mx-auto space-y-4">
-      {/* Stats Cards - Full Width */}
       <Dashboard
         expenses={expenses}
         onDeleteAll={onDeleteAll}
         isLoading={isLoading}
       />
 
-      {/* Two Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Left Column - Add Transaction Form */}
         <div className="lg:col-span-1">
           <ExpenseCard onAdd={onAdd} />
         </div>
 
-        {/* Right Column - This Month + Recent Transactions */}
         <div className="lg:col-span-2 space-y-4">
-          {/* This Month Summary */}
           <Card>
             <CardHeader>
               <CardTitle className="text-lg flex items-center justify-between">

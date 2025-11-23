@@ -215,7 +215,6 @@ const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageP
                         <Popover key={index}>
     <PopoverTrigger asChild>
       <TableRow className="cursor-pointer hover:bg-gray-50 transition-colors duration-200">
-        {/* Type Column */}
         <TableCell className="py-2 sm:py-4">
           <Badge
             variant={expense.type === "income" ? "default" : "destructive"}
@@ -227,21 +226,18 @@ const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageP
           </Badge>
         </TableCell>
 
-        {/* Description Column */}
         <TableCell className="font-medium text-xs sm:text-sm py-2 sm:py-4">
           <div className="max-w-[120px] sm:max-w-none truncate">
             {expense.description}
           </div>
         </TableCell>
 
-        {/* Category Column */}
         <TableCell className="hidden sm:table-cell py-2 sm:py-4">
           <Badge variant="outline" className="text-xs">
             {expense.category}
           </Badge>
         </TableCell>
 
-        {/* Date Column */}
         <TableCell className="hidden md:table-cell text-xs text-gray-600 py-2 sm:py-4">
           {new Date(expense.date).toLocaleDateString("default", {
             month: "short",
@@ -250,7 +246,6 @@ const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageP
           })}
         </TableCell>
 
-        {/* Amount Column */}
         <TableCell className="text-right py-2 sm:py-4">
           <span
             className={`font-semibold text-xs sm:text-sm ${
@@ -262,7 +257,6 @@ const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageP
           </span>
         </TableCell>
 
-        {/* Actions Column */}
         <TableCell className="text-center py-2 sm:py-4">
           <AlertDialog>
             <AlertDialogTrigger asChild>
@@ -301,7 +295,6 @@ const TransactionsPage = ({ expenses, onDeleteAll, onDelete }: TransactionsPageP
       </TableRow>
     </PopoverTrigger>
 
-    {/* Popover Content */}
     <PopoverContent className="w-80" align="end">
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b pb-2">
