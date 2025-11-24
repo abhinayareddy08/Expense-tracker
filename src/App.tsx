@@ -6,6 +6,7 @@ import TransactionsPage from "./pages/TransactionsPage";
 import type { Transaction } from "./types/transaction";
 import useLocalStorage from "./hooks/useLocalStorage";
 import { useState, useEffect } from "react";
+import AnalyticsPage from "./pages/Analytics";
 
 function App() {
   const [expenses, setExpenses] = useLocalStorage<Transaction[]>(
@@ -74,6 +75,11 @@ function App() {
                 onDelete={handleDelete}
               />
             }
+          />
+
+          <Route
+            path="analytics"
+            element={<AnalyticsPage expenses={expenses} />}
           />
         </Route>
       </Routes>

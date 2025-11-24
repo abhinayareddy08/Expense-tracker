@@ -6,7 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import { LayoutDashboard, Receipt, Wallet } from "lucide-react";
+import { BarChart3, LayoutDashboard, Receipt, Wallet } from "lucide-react";
 
 const Layout = () => {
   const location = useLocation();
@@ -65,6 +65,28 @@ const Layout = () => {
                           }`}
                         />
                         <span className="hidden sm:inline">Transactions</span>
+                      </span>
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link to="/analytics">
+                    <NavigationMenuLink
+                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-md text-sm ${
+                        location.pathname === "/analytics"
+                          ? "bg-purple-100 text-purple-600"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
+                    >
+                      <span className="flex justify-between items-center gap-1 sm:gap-2">
+                        <BarChart3
+                          className={`h-4 w-4 ${
+                            location.pathname === "/"
+                              ? "text-purple-600"
+                              : "text-gray-700"
+                          }`}
+                        />
+                        <span className="hidden sm:inline">Analytics</span>
                       </span>
                     </NavigationMenuLink>
                   </Link>
