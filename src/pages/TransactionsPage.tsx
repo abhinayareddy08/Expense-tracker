@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
+import ExpenseCard from "@/components/ExpenseCard";
 import {
   AlertDialog,
   AlertDialogPortal,
@@ -39,24 +40,57 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DollarSign, Tag, Calendar } from "lucide-react";
+import { DollarSign, Tag, Calendar, Pencil } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 interface TransactionsPageProps {
   expenses: Transaction[];
   onDeleteAll: () => void;
   onDelete?: (index: number) => void;
+  onEdit?: (id: string, updatedTransaction: Transaction) => void;
 }
 
 const TransactionsPage = ({
   expenses,
   onDeleteAll,
   onDelete,
+  onEdit,
 }: TransactionsPageProps) => {
   const [filterType, setFilterType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [selectedTransaction, setSelectedTransaction] =
+    useState<Transaction | null>(null);
+
+  const handleEdit = (
+    description: string,
+    amount: string,
+    type: "income" | "expense",
+    category: string,
+    date: Date
+  ) => {
+    if (selectedTransaction && onEdit) {
+      const updatedTransaction: Transaction = {
+        ...selectedTransaction,
+        description,
+        amount: Number(amount),
+        type,
+        category,
+        date: date.toISOString(),
+      };
+      onEdit(selectedTransaction.id, updatedTransaction);
+      setIsEditOpen(false);
+      setSelectedTransaction(null);
+    }
+  };
 
   return (
     <div className="p-2 sm:p-4 max-w-[1500px] mx-auto">
@@ -111,7 +145,7 @@ const TransactionsPage = ({
                 <SelectValue placeholder="Type" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="all">All Types</SelectItem>
                 <SelectItem value="income">Income</SelectItem>
                 <SelectItem value="expense">Expense</SelectItem>
               </SelectContent>
@@ -121,7 +155,7 @@ const TransactionsPage = ({
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="all">All Categories</SelectItem>
                 {Categories.map((category) => (
                   <SelectItem key={category} value={category}>
                     {category}
@@ -283,6 +317,18 @@ const TransactionsPage = ({
                               </TableCell>
 
                               <TableCell className="text-center py-2 sm:py-4">
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-8 w-8 text-blue-500 hover:text-blue-600 hover:bg-blue-50"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedTransaction(expense);
+                                    setIsEditOpen(true);
+                                  }}
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </Button>
                                 <AlertDialog>
                                   <AlertDialogTrigger asChild>
                                     <Button
@@ -414,6 +460,16 @@ const TransactionsPage = ({
           </Card>
         )}
       </div>
+      <Sheet open={isEditOpen} onOpenChange={setIsEditOpen}>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Edit Transaction</SheetTitle>
+          </SheetHeader>
+          {selectedTransaction && (
+            <ExpenseCard onAdd={handleEdit} initialData={selectedTransaction} />
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 };

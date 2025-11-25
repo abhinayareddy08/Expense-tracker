@@ -1,19 +1,7 @@
-import { Trash2, Wallet } from "lucide-react";
+import { Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription } from "@/components/ui/card";
-import {
-  AlertDialog,
-  AlertDialogPortal,
-  AlertDialogOverlay,
-  AlertDialogTrigger,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogAction,
-  AlertDialogCancel,
-} from "@/components/ui/alert-dialog";
+
 import type { Transaction } from "@/types/transaction";
 interface ExpensesDisplayProps {
   expenses: Transaction[];
@@ -59,9 +47,7 @@ const ExpensesDisplay = ({ expenses, onDelete }: ExpensesDisplayProps) => {
                 <div className="flex items-center self-end sm:self-center">
                   <p
                     className={`text-base sm:text-lg font-semibold ${
-                      item.type === "income"
-                        ? "text-green-500"
-                        : "text-red-500"
+                      item.type === "income" ? "text-green-500" : "text-red-500"
                     }`}
                   >
                     {item.type === "income" ? "+" : "-"}₹ {item.amount}

@@ -50,6 +50,12 @@ function App() {
     setExpenses([...expenses, newTransaction]);
   };
 
+  const handleEdit = (id: string, updatedTransaction: Transaction) => {
+    const newExpenses = expenses.map((exp) =>
+      exp.id === id ? updatedTransaction : exp
+    );
+    setExpenses(newExpenses);
+  };
   return (
     <BrowserRouter>
       <Routes>
@@ -73,6 +79,7 @@ function App() {
                 expenses={expenses}
                 onDeleteAll={handleDeleteAll}
                 onDelete={handleDelete}
+                onEdit={handleEdit}
               />
             }
           />

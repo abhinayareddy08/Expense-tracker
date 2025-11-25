@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/popover";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
+import type { Transaction } from "@/types/transaction";
 
 interface FormFieldsProps {
   onAdd: (
@@ -29,13 +30,14 @@ interface FormFieldsProps {
     category: string,
     date: Date
   ) => void;
+  initialData?: Transaction;
 }
-const FormFields = ({ onAdd }: FormFieldsProps) => {
-  const [description, setDescription] = useState("");
-  const [amount, setAmount] = useState("");
-  const [type, setType] = useState<"income" | "expense">("expense");
-  const [category, setCategory] = useState("Uncategorized");
-  const [date, setDate] = useState<Date>(new Date());
+const FormFields = ({ onAdd, initialData }: FormFieldsProps) => {
+  const [description, setDescription] = useState(initialData?.description || "");
+  const [amount, setAmount] = useState(initialData?.amount.toString() || "");
+  const [type, setType] = useState<"income" | "expense">(initialData?.type || "expense");
+  const [category, setCategory] = useState(initialData?.category || "Uncategorized");
+  const [date, setDate] = useState<Date>(initialData ? new Date(initialData.date) : new Date());
 
   const handleAdd = () => {
     if (description.trim() !== "" && amount.trim() !== "") {
@@ -52,7 +54,9 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
     <FieldSet className="p-2 sm:p-4">
       <FieldGroup className="space-y-3 sm:space-y-4">
         <Field>
-          <FieldLabel className="text-sm sm:text-base">Transaction Type</FieldLabel>
+          <FieldLabel className="text-sm sm:text-base">
+            Transaction Type
+          </FieldLabel>
           <RadioGroup
             value={type}
             onValueChange={(value) => setType(value as "income" | "expense")}
@@ -60,17 +64,23 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
             <div className="flex gap-3 sm:gap-4">
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="expense" id="expense" />
-                <Label htmlFor="expense" className="text-sm sm:text-base">Expense</Label>
+                <Label htmlFor="expense" className="text-sm sm:text-base">
+                  Expense
+                </Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="income" id="income" />
-                <Label htmlFor="income" className="text-sm sm:text-base">Income</Label>
+                <Label htmlFor="income" className="text-sm sm:text-base">
+                  Income
+                </Label>
               </div>
             </div>
           </RadioGroup>
         </Field>
         <Field>
-          <FieldLabel htmlFor="name" className="text-sm sm:text-base">Description</FieldLabel>
+          <FieldLabel htmlFor="name" className="text-sm sm:text-base">
+            Description
+          </FieldLabel>
           <Input
             type="string"
             id="name"
@@ -89,7 +99,11 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
             </SelectTrigger>
             <SelectContent>
               {Categories.map((cat) => (
-                <SelectItem key={cat} value={cat} className="text-sm sm:text-base">
+                <SelectItem
+                  key={cat}
+                  value={cat}
+                  className="text-sm sm:text-base"
+                >
                   {cat}
                 </SelectItem>
               ))}
@@ -118,7 +132,9 @@ const FormFields = ({ onAdd }: FormFieldsProps) => {
           </Popover>
         </Field>
         <Field>
-          <FieldLabel htmlFor="name" className="text-sm sm:text-base">Amount(/-)</FieldLabel>
+          <FieldLabel htmlFor="name" className="text-sm sm:text-base">
+            Amount(/-)
+          </FieldLabel>
           <Input
             type="number"
             id="name"

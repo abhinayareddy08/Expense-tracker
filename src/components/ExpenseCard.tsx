@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import FormFields from "./FormFields";
+import type { Transaction } from "@/types/transaction";
 
 interface ExpenseCardProps {
   onAdd: (
@@ -15,8 +16,9 @@ interface ExpenseCardProps {
     category: string,
     date: Date
   ) => void;
+  initialData?: Transaction;
 }
-const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {
+const ExpenseCard = ({ onAdd, initialData }: ExpenseCardProps) => {
   return (
     <div className="p-2 sm:p-4">
       <Card>
@@ -25,7 +27,7 @@ const ExpenseCard = ({ onAdd }: ExpenseCardProps) => {
           <CardDescription className="text-sm">Enter Your Transaction Details Below</CardDescription>
         </CardHeader>
         <CardContent className="p-2 sm:p-6">
-          <FormFields onAdd={onAdd} />
+          <FormFields onAdd={onAdd} initialData={initialData} />
         </CardContent>
       </Card>
     </div>
