@@ -17,7 +17,6 @@ import {
   ArrowDownRight,
   Wallet,
   TrendingUp,
-  Trash2,
 } from "lucide-react";
 
 const DashboardSkeleton = () => {
@@ -56,7 +55,7 @@ const DashboardSkeleton = () => {
 
 const Dashboard = ({
   expenses,
-  onDeleteAll,
+  onDeleteAll: _onDeleteAll,
   isLoading = false,
 }: DashboardProps) => {
   const totalIncome = expenses
@@ -68,8 +67,6 @@ const Dashboard = ({
     .reduce((sum, expense) => sum + expense.amount, 0);
 
   const balance = totalIncome - totalExpense;
-
-  const count = expenses.length;
 
   if (isLoading) {
     return <DashboardSkeleton />;

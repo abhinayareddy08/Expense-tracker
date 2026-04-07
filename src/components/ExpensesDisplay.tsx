@@ -7,7 +7,7 @@ interface ExpensesDisplayProps {
   expenses: Transaction[];
   onDelete: (index: number) => void;
 }
-const ExpensesDisplay = ({ expenses, onDelete }: ExpensesDisplayProps) => {
+const ExpensesDisplay = ({ expenses }: ExpensesDisplayProps) => {
   return (
     <div className="p-2 sm:p-4">
       {expenses.length === 0 ? (
